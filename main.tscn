@@ -24,9 +24,9 @@
 [ext_resource type="Material" uid="uid://b7wiy1noa42sr" path="res://Assets/Materials/Wall_Material.tres" id="22_d13ii"]
 [ext_resource type="PackedScene" uid="uid://bv0utb0f7f4vm" path="res://Alien Assets/ufo_flying_saucer.glb" id="23_d13ii"]
 [ext_resource type="PackedScene" uid="uid://dr8k8frp5hdoj" path="res://Alien Assets/puddle.glb" id="24_1u8w0"]
-[ext_resource type="Script" uid="uid://bqpr2xj3qp4cc" path="res://Scripts/tic_tac_trigger.gd" id="24_a6jrf"]
 [ext_resource type="AudioStream" uid="uid://biyi6v3oth7c3" path="res://Assets/capaholiczsfx-forest-daytime-446356.mp3" id="25_0odxb"]
 [ext_resource type="Script" uid="uid://bx4ggfj2gxjtf" path="res://Scripts/UFOEntrance.gd" id="25_lswn8"]
+[ext_resource type="PackedScene" uid="uid://jrtyty2ug0gk" path="res://Alien Assets/boxwood-hedge-section.glb" id="27_a6jrf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m74cq"]
 albedo_color = Color(0.18404907, 0.56252897, 0.01640296, 1)
@@ -185,9 +185,6 @@ data = PackedVector3Array(0.79999995, 0, -0.07, 0.79999995, 1.045, 0.07, 0.79999
 [sub_resource type="CylinderMesh" id="CylinderMesh_0h6pc"]
 height = 0.1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_px11g"]
-size = Vector3(1, 7.7000003, 105)
-
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_m74cq"]
 height = 3.1750002
 
@@ -199,6 +196,9 @@ height = 14.4917965
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_enx4m"]
 size = Vector3(3.8, 1.8000001, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7lyme"]
+size = Vector3(1.9, 1, 0.5)
 
 [node name="Main" type="Node3D" unique_id=1041052687]
 
@@ -4185,6 +4185,17 @@ surface_material_override/0 = ExtResource("22_d13ii")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wooden Fence/MultiMeshInstance3D3/AuxScene6/wooden-fence-section/fence-body/StaticBody3D" unique_id=340402771]
 shape = SubResource("ConcavePolygonShape3D_1u8w0")
 
+[node name="AuxScene14" parent="Wooden Fence/MultiMeshInstance3D3" unique_id=1450149798 instance=ExtResource("21_ryguw")]
+transform = Transform3D(-1.3867438e-07, 0, -3.1725, 0, 3.1725, 0, 3.1725, 0, -1.3867438e-07, -1.3, 3.4, -136)
+
+[node name="fence-body" parent="Wooden Fence/MultiMeshInstance3D3/AuxScene14/wooden-fence-section" parent_id_path=PackedInt32Array(1450149798, 234821159) index="0" unique_id=1203669979]
+surface_material_override/0 = ExtResource("22_d13ii")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Wooden Fence/MultiMeshInstance3D3/AuxScene14/wooden-fence-section/fence-body" index="0" unique_id=939184580]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wooden Fence/MultiMeshInstance3D3/AuxScene14/wooden-fence-section/fence-body/StaticBody3D" unique_id=703901513]
+shape = SubResource("ConcavePolygonShape3D_1u8w0")
+
 [node name="AuxScene7" parent="Wooden Fence/MultiMeshInstance3D3" unique_id=7438311 instance=ExtResource("21_ryguw")]
 transform = Transform3D(-1.3867438e-07, 0, -3.1725, 0, 3.1725, 0, 3.1725, 0, -1.3867438e-07, -1.3, 3.4, -142.6)
 
@@ -4498,16 +4509,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.560005, 3.4999998, -106.1
 transform = Transform3D(2.5766482, 0.36180615, -0.50247294, -0.43599647, 2.5871549, -0.37287775, 0.43964747, 0.4452269, 2.5750694, -58.623825, 9.755865, -139.61691)
 mesh = SubResource("CylinderMesh_0h6pc")
 
-[node name="Dead Alien" type="Node" parent="." unique_id=1196138484]
-
-[node name="TicTac Trigger" type="Area3D" parent="Dead Alien" unique_id=1334752544 node_paths=PackedStringArray("tic_tac_ufo")]
-script = ExtResource("24_a6jrf")
-tic_tac_ufo = NodePath("../../TicTac UFo/StaticBody3D")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Dead Alien/TicTac Trigger" unique_id=513625484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.9, 7.1500006, -87)
-shape = SubResource("BoxShape3D_px11g")
-
 [node name="TicTac UFo" type="Node" parent="." unique_id=562997604]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="TicTac UFo" unique_id=453632390]
@@ -4552,6 +4553,467 @@ shape = SubResource("BoxShape3D_enx4m")
 stream = ExtResource("25_0odxb")
 volume_db = 10.0
 autoplay = true
+
+[node name="Hedges" type="Node" parent="." unique_id=1224667434]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Hedges" unique_id=276144195]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -11.602887, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D" unique_id=38932645 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D" unique_id=468407464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="Hedges" unique_id=75664151]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 9.932115, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D6" unique_id=371994165 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D6" unique_id=173456137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="Hedges" unique_id=1022512423]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 31.467117, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D7" unique_id=940866965 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D7" unique_id=198742573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D8" type="StaticBody3D" parent="Hedges" unique_id=382099947]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 55.15562, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D8" unique_id=1925190512 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D8" unique_id=191220425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D9" type="StaticBody3D" parent="Hedges" unique_id=14195049]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 78.844124, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D9" unique_id=1771230180 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D9" unique_id=27143230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D10" type="StaticBody3D" parent="Hedges" unique_id=1340046937]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 105.76288, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D10" unique_id=297428505 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D10" unique_id=1342957897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D11" type="StaticBody3D" parent="Hedges" unique_id=1260533278]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 133.75838, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D11" unique_id=2052201046 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D11" unique_id=1937369429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D12" type="StaticBody3D" parent="Hedges" unique_id=509139576]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 160.67712, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D12" unique_id=1707971281 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D12" unique_id=430065255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D13" type="StaticBody3D" parent="Hedges" unique_id=1588530733]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 185.44238, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D13" unique_id=1315399344 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D13" unique_id=1002516966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D14" type="StaticBody3D" parent="Hedges" unique_id=564668968]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, 210.20764, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D14" unique_id=554537084 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D14" unique_id=1110477848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D15" type="StaticBody3D" parent="Hedges" unique_id=1608735245]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, 13.596249)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D15" unique_id=1861084585 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D15" unique_id=1823794257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D16" type="StaticBody3D" parent="Hedges" unique_id=767228883]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, -6.8620033)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D16" unique_id=1080029548 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D16" unique_id=1258123487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D17" type="StaticBody3D" parent="Hedges" unique_id=1346927499]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, -27.320255)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D17" unique_id=71642223 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D17" unique_id=2030338010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D18" type="StaticBody3D" parent="Hedges" unique_id=2010171609]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, -49.932007)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D18" unique_id=1582038514 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D18" unique_id=1984739747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D19" type="StaticBody3D" parent="Hedges" unique_id=1599840639]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, -73.620514)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D19" unique_id=924317973 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D19" unique_id=1567324397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D20" type="StaticBody3D" parent="Hedges" unique_id=2119898738]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, -96.23227)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D20" unique_id=1612305317 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D20" unique_id=271154359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D21" type="StaticBody3D" parent="Hedges" unique_id=1407553344]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, -118.844025)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D21" unique_id=312601124 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D21" unique_id=481127662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D22" type="StaticBody3D" parent="Hedges" unique_id=1978334913]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, -141.45578)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D22" unique_id=998949300 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D22" unique_id=1465585884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D23" type="StaticBody3D" parent="Hedges" unique_id=2063515606]
+transform = Transform3D(-4.706624e-07, 0, 10.767501, 0, 10.767501, 0, -10.767501, 0, -4.706624e-07, 225.28214, 7.0724754, -164.06754)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D23" unique_id=288787886 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D23" unique_id=1981471057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D24" type="StaticBody3D" parent="Hedges" unique_id=267301847]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 218.82164, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D24" unique_id=243230256 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D24" unique_id=1935316458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D25" type="StaticBody3D" parent="Hedges" unique_id=1063315258]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 197.28664, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D25" unique_id=1563185603 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D25" unique_id=2126291974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D26" type="StaticBody3D" parent="Hedges" unique_id=558760781]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 174.67488, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D26" unique_id=1533432053 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D26" unique_id=1125707991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D27" type="StaticBody3D" parent="Hedges" unique_id=1345600323]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 152.06313, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D27" unique_id=1594520993 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D27" unique_id=1991599786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D28" type="StaticBody3D" parent="Hedges" unique_id=1645231893]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 128.37462, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D28" unique_id=895694437 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D28" unique_id=1839912827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D29" type="StaticBody3D" parent="Hedges" unique_id=592754694]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 104.68611, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D29" unique_id=246166257 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D29" unique_id=1618122399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D30" type="StaticBody3D" parent="Hedges" unique_id=805282609]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 79.92086, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D30" unique_id=1439910762 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D30" unique_id=109086292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D31" type="StaticBody3D" parent="Hedges" unique_id=535556356]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 55.15561, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D31" unique_id=1981778914 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D31" unique_id=334384427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D32" type="StaticBody3D" parent="Hedges" unique_id=632152789]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 31.467106, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D32" unique_id=453593043 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D32" unique_id=1742805697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D33" type="StaticBody3D" parent="Hedges" unique_id=2013371229]
+transform = Transform3D(-10.767501, 0, 0, 0, 10.767501, 0, 0, 0, -10.767501, 8.855352, 7.0724754, -185.60254)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D33" unique_id=1467338950 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D33" unique_id=2087399575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Hedges" unique_id=942817893]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -30.98439, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D2" unique_id=481767534 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D2" unique_id=599154327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="Hedges" unique_id=361952906]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -50.36589, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D3" unique_id=771131952 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D3" unique_id=1655384231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="Hedges" unique_id=1353700270]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -69.74739, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D4" unique_id=1873676659 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D4" unique_id=2026745622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="Hedges" unique_id=1303807295]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -89.12889, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D5" unique_id=397334318 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D5" unique_id=1654996609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D34" type="StaticBody3D" parent="Hedges" unique_id=1372723158]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -102.0499, 7.0724754, 18.98)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D34" unique_id=1308025168 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D34" unique_id=83274739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D35" type="StaticBody3D" parent="Hedges" unique_id=1599508868]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, 11.442749)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D35" unique_id=531447386 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D35" unique_id=242736110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D36" type="StaticBody3D" parent="Hedges" unique_id=1152816854]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -7.938753)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D36" unique_id=512585910 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D36" unique_id=41455666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D37" type="StaticBody3D" parent="Hedges" unique_id=404306261]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -27.320255)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D37" unique_id=1960505841 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D37" unique_id=1200906971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D38" type="StaticBody3D" parent="Hedges" unique_id=936792633]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -45.625008)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D38" unique_id=2067586907 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D38" unique_id=1329895715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D39" type="StaticBody3D" parent="Hedges" unique_id=1058905378]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -63.92976)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D39" unique_id=88984891 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D39" unique_id=26064115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D40" type="StaticBody3D" parent="Hedges" unique_id=221078111]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -83.311264)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D40" unique_id=487039814 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D40" unique_id=1006785705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D41" type="StaticBody3D" parent="Hedges" unique_id=1776151603]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -102.692764)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D41" unique_id=1499445080 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D41" unique_id=1298597793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D42" type="StaticBody3D" parent="Hedges" unique_id=1652518876]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -120.99751)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D42" unique_id=1100464067 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D42" unique_id=350536222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D43" type="StaticBody3D" parent="Hedges" unique_id=181941663]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -140.37901)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D43" unique_id=1911860351 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D43" unique_id=422058371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D44" type="StaticBody3D" parent="Hedges" unique_id=994538685]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -159.76051)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D44" unique_id=1383629028 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D44" unique_id=461200255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D45" type="StaticBody3D" parent="Hedges" unique_id=727836887]
+transform = Transform3D(-4.706624e-07, 0, -10.767501, 0, 10.767501, 0, 10.767501, 0, -4.706624e-07, -108.51039, 7.0724754, -179.14201)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D45" unique_id=781854943 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D45" unique_id=2004641564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D46" type="StaticBody3D" parent="Hedges" unique_id=2031703156]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -98.81964, 7.0724754, -188.83276)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D46" unique_id=486580735 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D46" unique_id=162115314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D47" type="StaticBody3D" parent="Hedges" unique_id=1720141464]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -82.66839, 7.0724754, -188.83276)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D47" unique_id=1849599707 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D47" unique_id=1574604277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D48" type="StaticBody3D" parent="Hedges" unique_id=264649467]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -64.36363, 7.0724754, -188.83276)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D48" unique_id=668870007 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D48" unique_id=854988629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D49" type="StaticBody3D" parent="Hedges" unique_id=72874650]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -44.982132, 7.0724754, -188.83276)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D49" unique_id=388697459 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D49" unique_id=343371479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D50" type="StaticBody3D" parent="Hedges" unique_id=908841331]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -25.60063, 7.0724754, -188.83276)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D50" unique_id=1194971575 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D50" unique_id=1978425893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
+
+[node name="StaticBody3D51" type="StaticBody3D" parent="Hedges" unique_id=1323309714]
+transform = Transform3D(10.767501, 0, 0, 0, 10.767501, 0, 0, 0, 10.767501, -8.372627, 7.0724754, -188.83276)
+
+[node name="boxwood-hedge-section" parent="Hedges/StaticBody3D51" unique_id=1902727293 instance=ExtResource("27_a6jrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/StaticBody3D51" unique_id=162958456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, 0, -0.05000007)
+shape = SubResource("BoxShape3D_7lyme")
 
 [editable path="Floors-Wood/StaticBody3D/floor_wood"]
 [editable path="Wooden Fence/MultiMeshInstance3D/AuxScene"]
@@ -4602,6 +5064,7 @@ autoplay = true
 [editable path="Wooden Fence/MultiMeshInstance3D3/AuxScene4"]
 [editable path="Wooden Fence/MultiMeshInstance3D3/AuxScene5"]
 [editable path="Wooden Fence/MultiMeshInstance3D3/AuxScene6"]
+[editable path="Wooden Fence/MultiMeshInstance3D3/AuxScene14"]
 [editable path="Wooden Fence/MultiMeshInstance3D3/AuxScene7"]
 [editable path="Wooden Fence/MultiMeshInstance3D3/AuxScene8"]
 [editable path="Wooden Fence/MultiMeshInstance3D3/AuxScene9"]
