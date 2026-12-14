@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://djrc84wn0wxcj"]
+
+[ext_resource type="Script" uid="uid://cldx1cyxofii0" path="res://Scripts/main_menu.gd" id="1_28flt"]
+
+[node name="MainMenu" type="Control" unique_id=1405582845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28flt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1599632702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=622901345]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=913067015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2007195358]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=189992062]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "PROJECT 115"
+horizontal_alignment = 1
+
+[node name="PlayGame" type="Button" parent="CenterContainer/VBoxContainer" unique_id=559328597]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Play Game
+"
+
+[node name="Controls" type="Button" parent="CenterContainer/VBoxContainer" unique_id=600632532]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Controls"
+
+[node name="QuitGame" type="Button" parent="CenterContainer/VBoxContainer" unique_id=303544064]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Quit Game
+"
+
+[node name="ControlsPopup" type="AcceptDialog" parent="." unique_id=1894933865]
+title = "Controls"
+dialog_text = "Movement:W,S,A,D
+Jump: Space Bar
+Run: Shift Bar"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/PlayGame" to="." method="_on_play_game_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitGame" to="." method="_on_quit_game_pressed"]

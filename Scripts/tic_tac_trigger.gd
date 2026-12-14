@@ -1,18 +1,13 @@
-
 extends Area3D
 
-@export var tic_tac_ufo: Node3D
+@export var tictac: Node3D
 
-var triggered := false
+func _on_body_entered(body):
+	print("Trigger detected: ", body.name)
 
-func _ready() -> void:
-	body_entered.connect(_on_body_entered)
-
-func _on_body_entered(body: Node3D) -> void:
-	if triggered:
-		return
-
-	if body.is_in_group("player"):
-		triggered = true
-		if tic_tac_ufo:
-			tic_tac_ufo.hide()
+	if body is CharacterBody3D:
+		if is_instance_valid(tictac):
+			tictac.queue_free()
+			print("TicTac removed!")
+		else:
+			print("TicTac is not assigned!")
